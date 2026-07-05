@@ -1,57 +1,57 @@
 # uploads
 
-Thu muc nay luu cac file media duoc upload boi `uploadSV`.
+This directory stores media files uploaded by `uploadSV`.
 
-## Cau truc
+## Structure
 
 ```text
 uploads/
-  avatars/   Anh dai dien nguoi dung
-  posts/     Anh bai viet
-  stories/   Anh story
+  avatars/   User avatar images
+  posts/     Post images
+  stories/   Story images
 ```
 
-Mot so file anh co the dang nam truc tiep trong `uploads/` do du lieu cu hoac qua trinh test. Source hien tai uu tien luu file theo tung folder hop le: `avatars`, `posts`, `stories`.
+Some image files may exist directly inside `uploads/` because of old data or testing. The current source code prefers saving files into one of the valid folders: `avatars`, `posts`, or `stories`.
 
-## Cach server su dung
+## How the server uses this directory
 
-- Express serve static folder nay tai route `/uploads`.
-- URL public co dang:
+- Express serves this directory as static files at the `/uploads` route.
+- Public URLs follow this format:
 
 ```text
 http://localhost:<PORT>/uploads/<folder>/<filename>
 ```
 
-Vi du:
+Example:
 
 ```text
 http://localhost:3000/uploads/posts/example.jpg
 ```
 
-## Quy uoc upload
+## Upload rules
 
-- API upload nhan file qua field `image`.
-- Body can co `folder` va gia tri phai la mot trong cac folder hop le:
+- The upload API receives the file through the `image` field.
+- The request body must include `folder`, and its value must be one of:
   - `avatars`
   - `posts`
   - `stories`
-- File duoc validate truoc khi luu.
-- Ten file moi duoc tao bang UUID, vi du: `1115ed5b-8a69-4767-9895-4a8c794b1891.jpg`.
-- Gioi han upload hien tai: `5MB`.
+- Files are validated before they are stored.
+- New filenames are generated with UUIDs, for example: `1115ed5b-8a69-4767-9895-4a8c794b1891.jpg`.
+- Current upload size limit: `5MB`.
 
-## Luu y phat trien
+## Development notes
 
-- Thu muc nay la storage runtime, khong nen sua ten file hoac xoa file thu cong neu database/service khac dang tham chieu toi URL do.
-- Khi can xoa anh, nen dung API delete:
+- This directory is runtime storage. Avoid renaming or deleting files manually if a database or another service may still reference their URLs.
+- To delete an image, use the delete API:
 
 ```text
 DELETE /api/images/:folder/:filename
 ```
 
-- Khi can lay thong tin URL anh, dung API:
+- To get an image URL, use:
 
 ```text
 GET /api/images/:folder/:filename
 ```
 
-- Neu repository khong can luu file upload that, nen chi commit `README.md` va/hoac `.gitkeep`, con cac file media sinh ra trong qua trinh chay app nen duoc ignore bang `.gitignore`.
+- If the repository does not need to keep real uploaded files, commit only `README.md` and/or `.gitkeep`. Media files generated while the app is running should be ignored with `.gitignore`.
